@@ -1,0 +1,37 @@
+NAME        = codexion
+
+CC          = cc
+#CFLAGS      = -Wall -Wextra -Werror -pthread -O2 -fsanitize=thread -g
+CFLAGS      = -pthread -g
+
+SRCS        = main.c \
+              parsing.c \
+              init.c \
+              heap.c \
+              dongle.c \
+              coder.c \
+              monitor.c \
+              utils.c \
+              log.c
+
+OBJS        = $(SRCS:.c=.o)
+HEADER      = codexion.h
+
+%.o: %.c $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+
+all: $(NAME)
+
+clean:
+	rm -f $(OBJS)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re
+
