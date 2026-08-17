@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rfeghali <rfeghali@learner.42.tech>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/17 16:30:54 by rfeghali          #+#    #+#             */
+/*   Updated: 2026/08/17 16:30:56 by rfeghali         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 
 static int	start_simulation_threads(t_sim *sim)
@@ -6,8 +18,18 @@ static int	start_simulation_threads(t_sim *sim)
 
 	if (pthread_create(&sim->monitor_thread, NULL, &monitor_routine, sim))
 		return (1);
-	i = 0;
-	while (i < sim->args.n_coders)
+	if (sim->args.n_coders == 1)
+	{
+		if (pthread_create(&sim->coders[i].thread, NULL,
+				&single_coder_routine, &sim->coders[i]))
+		{
+			stop_simulation(sim);
+			return (pthread_join(sim->monitor_thread, NULL), 1);
+		}
+		return (0);
+	}
+	i = -1;
+	while (++i < sim->args.n_coders)
 	{
 		if (pthread_create(&sim->coders[i].thread, NULL,
 				&coder_routine, &sim->coders[i]))
@@ -18,7 +40,6 @@ static int	start_simulation_threads(t_sim *sim)
 			pthread_join(sim->monitor_thread, NULL);
 			return (1);
 		}
-		i++;
 	}
 	return (0);
 }
@@ -34,6 +55,7 @@ static void	wait_for_simulation_end(t_sim *sim)
 	pthread_join(sim->monitor_thread, NULL);
 }
 
+// launch the simulation
 int	main(int ac, char **av)
 {
 	t_args		args;

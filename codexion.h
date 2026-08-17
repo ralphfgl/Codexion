@@ -105,6 +105,7 @@ int			is_simulation_stopped(t_sim *sim);
 void		stop_simulation(t_sim *sim);
 long		ft_strtol_strict(const char *s, int *error);
 void		log_event(t_sim *sim, long ts, int coder_id, const char *msg);
+void		log_compile(t_sim *sim, long ts, int coder_id, const char *msg, long compile_number);
 void		print_usage(void);
 void		print_error(const char *msg);
 

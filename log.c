@@ -1,5 +1,15 @@
 #include "codexion.h"
 
+void	log_compile(t_sim *sim, long timestamp, int coder_id, const char *msg, long compile_number)
+{
+	if (!sim || !msg)
+		return ;
+	pthread_mutex_lock(&sim->log_mutex);
+	printf("%ld %d %s (%ld)\n", timestamp, coder_id, msg, sim->coders[coder_id].compiles_done + 1);
+	fflush(stdout);
+	pthread_mutex_unlock(&sim->log_mutex);
+}
+
 void	log_event(t_sim *sim, long timestamp, int coder_id, const char *msg)
 {
 	if (!sim || !msg)

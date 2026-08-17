@@ -5,13 +5,15 @@ static void	start_compiling(t_coder *coder)
 {
 	t_sim	*sim;
 	long	timestamp;
+	long	compile_number;
 
 	sim = coder->sim;
 	pthread_mutex_lock(&sim->state_mutex);
 	timestamp = get_timestamp_ms(sim);
 	coder->deadline = timestamp + sim->args.time_to_burnout;
+	compile_number = coder->compiles_done + 1;
 	pthread_mutex_unlock(&sim->state_mutex);
-	log_event(sim, timestamp, coder->id, "is compiling");
+	log_compile(sim, timestamp, coder->id, "is compiling", compile_number);
 }
 
 static int	all_compiles_done(t_sim *sim)
@@ -74,5 +76,17 @@ void	*coder_routine(void *arg)
 		if (!debug_and_refactor(coder))
 			break ;
 	}
+	return (NULL);
+}
+
+void	*single_coder_routine(void *arg)
+{
+	t_coder	*coder;
+	t_sim	*sim;
+
+	coder = (t_coder *)arg;
+	sim = coder->sim;
+	sleep_ms(sim, sim->args.time_to_burnout);
+	printf("%ld %d burned out\n", sim->args.time_to_burnout, coder->id);
 	return (NULL);
 }

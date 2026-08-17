@@ -57,13 +57,13 @@ static void	grant_dongles(t_coder *coder, int single)
 	long	timestamp;
 
 	sim = coder->sim;
-	heap_pop(sim->heap, sim->args.sched);
+	heap_pop(&sim->dongles[coder->left].scheduler, sim->args.sched);
 	sim->dongles[coder->left].in_use = 1;
 	timestamp = get_timestamp_ms(sim);
 	log_event(sim, timestamp, coder->id, "has taken a dongle");
 	if (!single)
 	{
-		heap_pop(sim->heap, sim->args.sched);
+		heap_pop(&sim->dongles[coder->right].scheduler, sim->args.sched);
 		sim->dongles[coder->right].in_use = 1;
 		timestamp = get_timestamp_ms(sim);
 		log_event(sim, timestamp, coder->id, "has taken a dongle");
@@ -80,9 +80,9 @@ static int	wait_for_dongles(t_coder *coder, t_request *req, int single)
 	{
 		if (sim->should_stop)
 		{
-			heap_remove(sim->heap, req, sim->args.sched);
+			heap_remove(&sim->dongles[coder->left].scheduler, req, sim->args.sched);
 			if (!single)
-				heap_remove(sim->heap, req, sim->args.sched);
+				heap_remove(&sim->dongles[coder->right].scheduler, req, sim->args.sched);
 			pthread_mutex_unlock(&sim->state_mutex);
 			return (0);
 		}
