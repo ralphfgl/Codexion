@@ -45,6 +45,7 @@ void	sleep_ms(t_sim *sim, long ms)
 	}
 }
 
+// getter for should stop
 int	is_simulation_stopped(t_sim *sim)
 {
 	int	stopped;

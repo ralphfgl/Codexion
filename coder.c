@@ -27,6 +27,26 @@ static int	all_compiles_done(t_sim *sim)
 	return (1);
 }
 
+// for debugging
+// static int	all_compiles_done(t_sim *sim)
+// {
+// 	int	i;
+//
+// 	i = -1;
+// 	while (++i < sim->args.n_coders)
+// 	{
+// 		printf("coder %d: %ld/%ld\n",
+// 			sim->coders[i].id,
+// 			sim->coders[i].compiles_done,
+// 			sim->args.n_compiles_required);
+//
+// 		if (sim->coders[i].compiles_done
+// 			< sim->args.n_compiles_required)
+// 			return (0);
+// 	}
+// 	return (1);
+// }
+
 static void	record_compile_progress(t_sim *sim, t_coder *coder)
 {
 	pthread_mutex_lock(&sim->state_mutex);
@@ -54,6 +74,8 @@ static int	debug_and_refactor(t_coder *coder)
 	return (1);
 }
 
+
+// is_simulation_stopped -> getter for should stop, if should_stop is 1, the while loop will quit
 void	*coder_routine(void *arg)
 {
 	t_coder	*coder;

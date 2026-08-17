@@ -42,6 +42,7 @@ typedef struct	s_heap
 {
 	t_request	*data[HEAP_CAPACITY];
 	int			size;
+	int			capacity;
 }	t_heap;
 
 typedef struct	s_dongle

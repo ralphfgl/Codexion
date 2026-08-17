@@ -5,7 +5,7 @@ void	log_compile(t_sim *sim, long timestamp, int coder_id, const char *msg, long
 	if (!sim || !msg)
 		return ;
 	pthread_mutex_lock(&sim->log_mutex);
-	printf("%ld %d %s (%ld)\n", timestamp, coder_id, msg, sim->coders[coder_id].compiles_done + 1);
+	printf("%ld %d %s (%ld)\n", timestamp, coder_id, msg, compile_number);
 	fflush(stdout);
 	pthread_mutex_unlock(&sim->log_mutex);
 }

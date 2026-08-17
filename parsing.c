@@ -35,13 +35,13 @@ int	parse_args(t_args *args, int ac, char **av)
 	if (n_coders > INT_MAX)
 		return (print_error("number_of_coders too large"), 1);
 	args->n_coders = (int)n_coders;
-	if (parse_field(av[2], &args->time_to_burnout, 1))
+	if (parse_field(av[2], &args->time_to_burnout, 0))
 		return (print_error("invalid time_to_burnout"), 1);
-	if (parse_field(av[3], &args->time_to_compile, 1))
+	if (parse_field(av[3], &args->time_to_compile, 0))
 		return (print_error("invalid time_to_compile"), 1);
-	if (parse_field(av[4], &args->time_to_debug, 1))
+	if (parse_field(av[4], &args->time_to_debug, 0))
 		return (print_error("invalid time_to_debug"), 1);
-	if (parse_field(av[5], &args->time_to_refactor, 1))
+	if (parse_field(av[5], &args->time_to_refactor, 0))
 		return (print_error("invalid time_to_refactor"), 1);
 	if (parse_field(av[6], &args->n_compiles_required, 0))
 		return (print_error("invalid number_of_compiles_required"), 1);

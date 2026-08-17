@@ -23,7 +23,7 @@ static void	init_coder(t_coder *coder, int id, int n_coders, t_sim *sim)
 	coder->left = id - 1;
 	coder->right = id % n_coders;
 	coder->compiles_done = 0;
-	coder->deadline = LONG_MAX;
+	coder->deadline = sim->args.time_to_burnout;
 	coder->sim = sim;
 }
 
@@ -46,6 +46,9 @@ int	init_sim(t_sim *sim, t_args *args)
 	pthread_cond_init(&sim->state_cond, NULL);
 	pthread_mutex_init(&sim->log_mutex, NULL);
 	sim->initialized = 1;
+	// WHERE IS SHOULD STOP INIT TO 0 ????
+	// maybe uncomment below
+	//sim->should_stop = 0;
 	return (0);
 }
 
