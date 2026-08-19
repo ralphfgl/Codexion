@@ -1,6 +1,7 @@
 #include "codexion.h"
 #include <pthread.h>
 
+// according to subject, the burnout timer start at the beg fo the compiling
 static void	start_compiling(t_coder *coder)
 {
 	t_sim	*sim;
@@ -76,6 +77,7 @@ static int	debug_and_refactor(t_coder *coder)
 
 
 // is_simulation_stopped -> getter for should stop, if should_stop is 1, the while loop will quit
+// acquire_dongles
 void	*coder_routine(void *arg)
 {
 	t_coder	*coder;
@@ -85,8 +87,11 @@ void	*coder_routine(void *arg)
 	sim = coder->sim;
 	while (!is_simulation_stopped(sim))
 	{
+		// acquire dongle return 0 if sim should stop
+		// return 1 if dongle are taken
 		if (!acquire_dongles(coder))
 			break ;
+		// log and reset the deadline of the coder
 		start_compiling(coder);
 		sleep_ms(sim, sim->args.time_to_compile);
 		release_dongles(coder);
@@ -101,6 +106,8 @@ void	*coder_routine(void *arg)
 	return (NULL);
 }
 
+// coder routine when only one coder
+// it is hardcodded
 void	*single_coder_routine(void *arg)
 {
 	t_coder	*coder;

@@ -67,6 +67,7 @@ void	heap_destroy(t_heap *heap)
 
 int	heap_push(t_heap *heap, t_request *req, t_scheduler sched)
 {
+	// might need to change this
 	if (heap->size >= HEAP_CAPACITY)
 		return (-1);
 	heap->data[heap->size] = req;

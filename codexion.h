@@ -10,7 +10,7 @@
 # include <limits.h>
 
 # define TICK_US		500
-# define HEAP_CAPACITY	2
+# define HEAP_CAPACITY	10
 
 typedef enum e_scheduler
 {
@@ -69,6 +69,7 @@ typedef struct	s_sim
 	t_coder			*coders;
 	t_dongle		*dongles;
 	struct timeval	start_time;
+	// mutex used by monitor when checking should_stop and deadline
 	pthread_mutex_t	state_mutex;
 	pthread_cond_t	state_cond;
 	pthread_mutex_t	log_mutex;
