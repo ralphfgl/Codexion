@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   init.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rfeghali <rfeghali@learner.42.tech>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/19 17:02:40 by rfeghali          #+#    #+#             */
+/*   Updated: 2026/08/19 17:15:17 by rfeghali         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 #include <limits.h>
 #include <pthread.h>
@@ -14,7 +26,7 @@ static void	init_dongle(t_dongle *dongle)
 {
 	dongle->in_use = 0;
 	dongle->available_at = 0;
-	heap_init(&dongle->scheduler);
+	heap_init(&dongle->sched);
 }
 
 static void	init_coder(t_coder *coder, int id, int n_coders, t_sim *sim)
@@ -46,9 +58,6 @@ int	init_sim(t_sim *sim, t_args *args)
 	pthread_cond_init(&sim->state_cond, NULL);
 	pthread_mutex_init(&sim->log_mutex, NULL);
 	sim->initialized = 1;
-	// WHERE IS SHOULD STOP INIT TO 0 ????
-	// maybe uncomment below
-	//sim->should_stop = 0;
 	return (0);
 }
 

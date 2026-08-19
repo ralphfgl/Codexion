@@ -8,10 +8,12 @@ SRCS        = main.c \
               parsing.c \
               init.c \
               heap.c \
+              heap_bis.c \
               dongle.c \
               coder.c \
               monitor.c \
               utils.c \
+              utils_bis.c \
               log.c
 
 OBJS        = $(SRCS:.c=.o)

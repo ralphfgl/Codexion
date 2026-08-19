@@ -1,11 +1,23 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   log.c                                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rfeghali <rfeghali@learner.42.tech>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/19 16:18:29 by rfeghali          #+#    #+#             */
+/*   Updated: 2026/08/19 16:58:39 by rfeghali         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 
-void	log_compile(t_sim *sim, long timestamp, int coder_id, const char *msg, long compile_number)
+void	log_compile(t_sim *sim, long t, int coder_id, const char *msg)
 {
 	if (!sim || !msg)
 		return ;
 	pthread_mutex_lock(&sim->log_mutex);
-	printf("%ld %d %s (%ld)\n", timestamp, coder_id, msg, compile_number);
+	printf("%ld %d %s (%ld)\n", t, coder_id, msg, sim->comp_nb);
 	fflush(stdout);
 	pthread_mutex_unlock(&sim->log_mutex);
 }

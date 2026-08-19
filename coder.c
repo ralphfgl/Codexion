@@ -1,20 +1,30 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   coder.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rfeghali <rfeghali@learner.42.tech>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/19 16:12:30 by rfeghali          #+#    #+#             */
+/*   Updated: 2026/08/19 16:59:41 by rfeghali         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 #include <pthread.h>
 
-// according to subject, the burnout timer start at the beg fo the compiling
 static void	start_compiling(t_coder *coder)
 {
 	t_sim	*sim;
 	long	timestamp;
-	long	compile_number;
 
 	sim = coder->sim;
 	pthread_mutex_lock(&sim->state_mutex);
 	timestamp = get_timestamp_ms(sim);
 	coder->deadline = timestamp + sim->args.time_to_burnout;
-	compile_number = coder->compiles_done + 1;
+	sim->comp_nb = coder->compiles_done + 1;
 	pthread_mutex_unlock(&sim->state_mutex);
-	log_compile(sim, timestamp, coder->id, "is compiling", compile_number);
+	log_compile(sim, timestamp, coder->id, "is compiling");
 }
 
 static int	all_compiles_done(t_sim *sim)
@@ -27,26 +37,6 @@ static int	all_compiles_done(t_sim *sim)
 			return (0);
 	return (1);
 }
-
-// for debugging
-// static int	all_compiles_done(t_sim *sim)
-// {
-// 	int	i;
-//
-// 	i = -1;
-// 	while (++i < sim->args.n_coders)
-// 	{
-// 		printf("coder %d: %ld/%ld\n",
-// 			sim->coders[i].id,
-// 			sim->coders[i].compiles_done,
-// 			sim->args.n_compiles_required);
-//
-// 		if (sim->coders[i].compiles_done
-// 			< sim->args.n_compiles_required)
-// 			return (0);
-// 	}
-// 	return (1);
-// }
 
 static void	record_compile_progress(t_sim *sim, t_coder *coder)
 {
@@ -75,9 +65,6 @@ static int	debug_and_refactor(t_coder *coder)
 	return (1);
 }
 
-
-// is_simulation_stopped -> getter for should stop, if should_stop is 1, the while loop will quit
-// acquire_dongles
 void	*coder_routine(void *arg)
 {
 	t_coder	*coder;
@@ -87,11 +74,8 @@ void	*coder_routine(void *arg)
 	sim = coder->sim;
 	while (!is_simulation_stopped(sim))
 	{
-		// acquire dongle return 0 if sim should stop
-		// return 1 if dongle are taken
 		if (!acquire_dongles(coder))
 			break ;
-		// log and reset the deadline of the coder
 		start_compiling(coder);
 		sleep_ms(sim, sim->args.time_to_compile);
 		release_dongles(coder);
@@ -103,19 +87,5 @@ void	*coder_routine(void *arg)
 		if (!debug_and_refactor(coder))
 			break ;
 	}
-	return (NULL);
-}
-
-// coder routine when only one coder
-// it is hardcodded
-void	*single_coder_routine(void *arg)
-{
-	t_coder	*coder;
-	t_sim	*sim;
-
-	coder = (t_coder *)arg;
-	sim = coder->sim;
-	sleep_ms(sim, sim->args.time_to_burnout);
-	printf("%ld %d burned out\n", sim->args.time_to_burnout, coder->id);
 	return (NULL);
 }

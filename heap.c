@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   heap.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rfeghali <rfeghali@learner.42.tech>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/19 16:17:02 by rfeghali          #+#    #+#             */
+/*   Updated: 2026/08/19 16:17:19 by rfeghali         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 
 static int	request_less_than(t_request *a, t_request *b, t_scheduler sched)
@@ -16,7 +28,7 @@ static void	swap_requests(t_heap *heap, int i, int j)
 	heap->data[j] = temp;
 }
 
-static void	sift_up(t_heap *heap, int index, t_scheduler sched)
+void	sift_up(t_heap *heap, int index, t_scheduler sched)
 {
 	int	parent;
 
@@ -30,7 +42,7 @@ static void	sift_up(t_heap *heap, int index, t_scheduler sched)
 	}
 }
 
-static void	sift_down(t_heap *heap, int index, t_scheduler sched)
+void	sift_down(t_heap *heap, int index, t_scheduler sched)
 {
 	int	left;
 	int	right;
@@ -58,55 +70,4 @@ static void	sift_down(t_heap *heap, int index, t_scheduler sched)
 void	heap_init(t_heap *heap)
 {
 	heap->size = 0;
-}
-
-void	heap_destroy(t_heap *heap)
-{
-	heap->size = 0;
-}
-
-int	heap_push(t_heap *heap, t_request *req, t_scheduler sched)
-{
-	// might need to change this
-	if (heap->size >= HEAP_CAPACITY)
-		return (-1);
-	heap->data[heap->size] = req;
-	heap->size++;
-	sift_up(heap, heap->size - 1, sched);
-	return (0);
-}
-
-t_request	*heap_peek(t_heap *heap)
-{
-	if (heap->size == 0)
-		return (NULL);
-	return (heap->data[0]);
-}
-
-void	heap_pop(t_heap *heap, t_scheduler sched)
-{
-	if (heap->size == 0)
-		return ;
-	heap->data[0] = heap->data[heap->size - 1];
-	heap->size--;
-	if (heap->size > 0)
-		sift_down(heap, 0, sched);
-}
-
-void	heap_remove(t_heap *heap, t_request *req, t_scheduler sched)
-{
-	int	i;
-
-	i = 0;
-	while (i < heap->size && heap->data[i] != req)
-		i++;
-	if (i == heap->size)
-		return ;
-	heap->data[i] = heap->data[heap->size - 1];
-	heap->size--;
-	if (i < heap->size)
-	{
-		sift_down(heap, i, sched);
-		sift_up(heap, i, sched);
-	}
 }
