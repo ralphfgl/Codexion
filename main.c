@@ -6,7 +6,7 @@
 /*   By: rfeghali <rfeghali@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/17 16:30:54 by rfeghali          #+#    #+#             */
-/*   Updated: 2026/08/19 17:04:14 by rfeghali         ###   ########.fr       */
+/*   Updated: 2026/08/19 19:06:30 by rfeghali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@ static int	start_simulation_threads(t_sim *sim)
 
 	if (sim->args.n_coders == 1)
 	{
-		if (pthread_create(&sim->coders[i].thread, NULL,
-				&single_coder_routine, &sim->coders[i]))
+		if (pthread_create(&sim->coders[0].thread, NULL,
+				&single_coder_routine, &sim->coders[0]))
 			return (1);
 		return (0);
 	}

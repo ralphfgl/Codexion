@@ -6,7 +6,7 @@
 /*   By: rfeghali <rfeghali@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 17:06:02 by rfeghali          #+#    #+#             */
-/*   Updated: 2026/08/19 17:12:41 by rfeghali         ###   ########.fr       */
+/*   Updated: 2026/08/19 18:51:30 by rfeghali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,6 +107,7 @@ void		heap_rm(t_heap *h, t_request *req, t_scheduler sched);
 void		sift_up(t_heap *heap, int index, t_scheduler sched);
 void		sift_down(t_heap *heap, int index, t_scheduler sched);
 
+int			is_dongle_ready(t_sim *sim, t_request *req, int dongle_idx);
 int			dongle_is_available(t_dongle *d, long now);
 int			acquire_dongles(t_coder *coder);
 void		release_dongles(t_coder *coder);

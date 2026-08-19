@@ -6,7 +6,7 @@
 /*   By: rfeghali <rfeghali@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:12:30 by rfeghali          #+#    #+#             */
-/*   Updated: 2026/08/19 16:59:41 by rfeghali         ###   ########.fr       */
+/*   Updated: 2026/08/19 21:22:12 by rfeghali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,20 @@ static int	debug_and_refactor(t_coder *coder)
 	log_event(sim, timestamp, coder->id, "is refactoring");
 	sleep_ms(sim, sim->args.time_to_refactor);
 	return (1);
+}
+
+static void	wait_for_start(t_coder *coder)
+{
+	t_sim	*sim;
+
+	sim = coder->sim;
+	pthread_mutex_lock(&sim->start_mutex);
+	if (coder->id % 2 == 0)
+	{
+		while (!sim->started_odd)
+			pthread_cond_wait(&sim->start_cond, &sim->start_mutex);
+	}
+	pthread_mutex_unlock(&sim->start_mutex);
 }
 
 void	*coder_routine(void *arg)

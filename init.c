@@ -6,7 +6,7 @@
 /*   By: rfeghali <rfeghali@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 17:02:40 by rfeghali          #+#    #+#             */
-/*   Updated: 2026/08/19 17:15:17 by rfeghali         ###   ########.fr       */
+/*   Updated: 2026/08/19 19:50:23 by rfeghali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,8 +63,6 @@ int	init_sim(t_sim *sim, t_args *args)
 
 void	destroy_sim(t_sim *sim)
 {
-	int	i;
-
 	if (!sim->initialized)
 		return ;
 	if (sim->dongles)
