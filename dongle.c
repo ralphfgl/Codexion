@@ -6,7 +6,7 @@
 /*   By: rfeghali <rfeghali@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 17:09:14 by rfeghali          #+#    #+#             */
-/*   Updated: 2026/08/19 19:51:39 by rfeghali         ###   ########.fr       */
+/*   Updated: 2026/08/19 21:43:54 by rfeghali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,58 +15,14 @@
 #include <pthread.h>
 #include <time.h>
 
-// static int	both_ready(t_coder *coder, t_request *req)
-// {
-// 	t_sim		*sim;
-// 	long		now;
-// 	t_dongle	*left;
-// 	t_dongle	*right;
-//
-// 	sim = coder->sim;
-// 	now = get_timestamp_ms(sim);
-// 	left = &sim->dongles[coder->left];
-// 	right = &sim->dongles[coder->right];
-// 	return (!left->in_use && now >= left->available_at
-// 		&& !right->in_use && now >= right->available_at);
-// }
-
-static int both_ready(t_coder *coder, t_request *req)
+static int	both_ready(t_coder *coder, t_request *req)
 {
-    t_sim       *sim;
-    long        now;
-    t_dongle    *left;
-    t_dongle    *right;
-    t_coder     *neighbor_left;
-    t_coder     *neighbor_right;
+	t_sim	*sim;
 
-    sim = coder->sim;
-    now = get_timestamp_ms(sim);
-    left = &sim->dongles[coder->left];
-    right = &sim->dongles[coder->right];
-
-    // Both dongles must be physically available
-    if (left->in_use || now < left->available_at || 
-        right->in_use || now < right->available_at)
-        return (0);
-
-    // For EDF: check neighbors' deadlines
-    if (sim->args.sched == EDF)
-    {
-        neighbor_left = &sim->coders[coder->left];
-        neighbor_right = &sim->coders[coder->right];
-    }
-
-    return (1);
+	sim = coder->sim;
+	return (is_dongle_ready(sim, req, coder->left)
+		&& is_dongle_ready(sim, req, coder->right));
 }
-
-// static int	both_ready(t_coder *coder, t_request *req)
-// {
-// 	t_sim	*sim;
-//
-// 	sim = coder->sim;
-// 	return (is_dongle_ready(sim, req, coder->left)
-// 		&& is_dongle_ready(sim, req, coder->right));
-// }
 
 static int	submit_request(t_coder *coder, t_request *req)
 {
@@ -109,17 +65,11 @@ static void	grant_dongles(t_coder *coder)
 	i = -1;
 	while (++i < left_heap->size)
 		if (left_heap->data[i]->coder_id == coder->id)
-		{
 			heap_rm(left_heap, left_heap->data[i], sim->args.sched);
-			break;
-		}
 	i = -1;
 	while (++i < right_heap->size)
 		if (right_heap->data[i]->coder_id == coder->id)
-		{
 			heap_rm(right_heap, right_heap->data[i], sim->args.sched);
-			break;
-		}
 	sim->dongles[coder->left].in_use = 1;
 	sim->dongles[coder->right].in_use = 1;
 	log_event(sim, timestamp, coder->id, "has taken a dongle");

@@ -1,8 +1,7 @@
 NAME        = codexion
 
 CC          = cc
-CFLAGS      = -Wall -Wextra -Werror -pthread -O2 -fsanitize=thread -g
-#CFLAGS      = -pthread -g -O0
+CFLAGS      = -Wall -Wextra -Werror -pthread -g
 
 SRCS        = main.c \
               parsing.c \

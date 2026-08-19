@@ -6,16 +6,32 @@
 /*   By: rfeghali <rfeghali@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/17 16:30:54 by rfeghali          #+#    #+#             */
-/*   Updated: 2026/08/19 19:06:30 by rfeghali         ###   ########.fr       */
+/*   Updated: 2026/08/19 21:42:14 by rfeghali         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-static int	start_simulation_threads(t_sim *sim)
+static int	create_coder_threads(t_sim *sim, int start)
 {
 	int	i;
 
+	i = start;
+	while (i < sim->args.n_coders)
+	{
+		if (pthread_create(&sim->coders[i].thread, NULL,
+				&coder_routine, &sim->coders[i]))
+		{
+			stop_simulation(sim);
+			return (1);
+		}
+		i += 2;
+	}
+	return (0);
+}
+
+static int	start_simulation_threads(t_sim *sim)
+{
 	if (sim->args.n_coders == 1)
 	{
 		if (pthread_create(&sim->coders[0].thread, NULL,
@@ -25,19 +41,11 @@ static int	start_simulation_threads(t_sim *sim)
 	}
 	if (pthread_create(&sim->monitor_thread, NULL, &monitor_routine, sim))
 		return (1);
-	i = -1;
-	while (++i < sim->args.n_coders)
-	{
-		if (pthread_create(&sim->coders[i].thread, NULL,
-				&coder_routine, &sim->coders[i]))
-		{
-			stop_simulation(sim);
-			while (--i >= 0)
-				pthread_join(sim->coders[i].thread, NULL);
-			pthread_join(sim->monitor_thread, NULL);
-			return (1);
-		}
-	}
+	if (create_coder_threads(sim, 0))
+		return (1);
+	usleep(1000);
+	if (create_coder_threads(sim, 1))
+		return (1);
 	return (0);
 }
 
