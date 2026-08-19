@@ -426,7 +426,7 @@ The project is based on classic concurrency concepts including:
 Classic reference:
 
 * *The Little Book of Semaphores* — Allen B. Downey
-* *Operating System Concepts* — Abraham Silberschatz, Peter B. Galvin, Greg Gagne
+* CodeVault channel on youtube
 
 ### AI usage
 
